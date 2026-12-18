@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Gaming — Play & Earn</title>
+<meta name="description" content="Lucky Gaming — play mini games, collect points, and explore rewards.">
+<style>
+:root{--bg:#0a0d12;--panel:#121923;--panel2:#17212d;--line:#263445;--green:#a3ff12;--gold:#ffc857;--muted:#9aa9b9;--text:#f3f7fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#1a2a20 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.3rem;letter-spacing:.4px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--green),#42b883);display:grid;place-items:center;color:#071009;font-size:24px;box-shadow:0 0 25px #a3ff1233}
+.tag{color:var(--muted);font-size:.86rem}.pill{border:1px solid #36512a;background:#172318;color:var(--green);padding:8px 13px;border-radius:999px;font-weight:700}
+.hero{margin:28px 0 20px;padding:28px;border:1px solid #34472d;border-radius:24px;background:linear-gradient(120deg,#18241b,#111923 65%);display:flex;justify-content:space-between;gap:22px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:8px 0 12px}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);max-width:550px;margin:0 0 18px}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;background:var(--green);color:#10160a;transition:.15s}.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}.btn.secondary{background:#263444;color:var(--text);border:1px solid #3b4c5e}.btn.gold{background:var(--gold)}.hero-art{font-size:clamp(70px,12vw,120px);filter:drop-shadow(0 0 20px #a3ff1233)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.stat,.card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:18px}.stat .label{color:var(--muted);font-size:.86rem}.stat .value{font-size:1.7rem;font-weight:900;margin-top:5px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px;gap:12px}.section-head h2{margin:0;font-size:1.25rem}.section-head small{color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.game{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px}.game .emoji{font-size:34px}.game h3{margin:8px 0 4px}.game p{color:var(--muted);font-size:.9rem;min-height:40px;margin:0 0 13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0 0 14px}.row{display:flex;gap:10px;flex-wrap:wrap}.input{min-width:0;flex:1;background:#0c121a;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px}
+.notice{border:1px solid #66532a;background:#251f12;color:#f4d99a;padding:13px 15px;border-radius:14px;margin-top:18px;font-size:.88rem}
+footer{padding:28px 0;color:var(--muted);text-align:center;font-size:.82rem}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e9ffd0;color:#15200b;padding:12px 18px;border-radius:12px;font-weight:800;box-shadow:0 10px 30px #0008;display:none;z-index:5}
+@media(max-width:760px){.stats{grid-template-columns:1fr}.games{grid-template-columns:1fr}.two{grid-template-columns:1fr}.wrap{padding:15px}.hero{padding:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand"><div class="logo">🎮</div> LUCKY GAMING</div>
+      <div class="tag">Play • Collect • Level Up</div>
+    </div>
+    <div class="pill">✨ DEMO MODE</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="pill">WELCOME PLAYER</div>
+      <h1>Your game.<br><span>Your rewards.</span></h1>
+      <p>Play quick mini-games, collect demo coins, and check out the rewards dashboard. This starter website is free to customize.</p>
+      <button class="btn" onclick="dailyBonus()">🎁 Claim daily bonus</button>
+    </div>
+    <div class="hero-art" aria-hidden="true">🪙🎯</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="label">YOUR DEMO COINS</div><div class="value" id="coins">0 🪙</div></div>
+    <div class="stat"><div class="label">GAMES PLAYED</div><div class="value" id="played">0</div></div>
+    <div class="stat"><div class="label">REWARD WALLET</div><div class="value" id="wallet">PKR 0</div></div>
+  </section>
+
+  <div class="section-head"><h2>🎮 Play mini-games</h2><small>Demo rewards only</small></div>
+  <section class="games">
+    <article class="game"><div class="emoji">🎯</div><h3>Lucky Target</h3><p>Tap to play a simple target round and collect points.</p><button class="btn" onclick="playGame(15,'Lucky Target')">Play +15 coins</button></article>
+    <article class="game"><div class="emoji">🧠</div><h3>Quick Quiz</h3><p>Try a quick trivia round. Rewards are simulated.</p><button class="btn" onclick="playGame(20,'Quick Quiz')">Play +20 coins</button></article>
+    <article class="game"><div class="emoji">🍀</div><h3>Lucky Spin</h3><p>Try your luck with a demo spin (no cash wagering).</p><button class="btn gold" onclick="spin()">Spin</button></article>
+  </section>
+
+  <div class="section-head"><h2>💸 Rewards & referrals</h2><small>Prototype UI</small></div>
+  <section class="two">
+    <div class="card">
+      <h3>Reward wallet</h3>
+      <p>Cash conversion and withdrawals are not connected in this demo. Real payouts need a verified revenue source, backend, and payment provider.</p>
+      <div class="row"><input class="input" id="withdrawAmount" type="number" min="1" placeholder="Amount (PKR)"><button class="btn secondary" onclick="requestWithdraw()">Request withdrawal</button></div>
+    </div>
+    <div class="card">
+      <h3>👥 Invite friends</h3>
+      <p>Your demo referral code. A real referral tracker requires accounts and a server.</p>
+      <div class="row"><input class="input" id="refCode" readonly value="LUCKY-DEMO-2026"><button class="btn secondary" onclick="copyReferral()">Copy code</button></div>
+    </div>
+  </section>
+
+  <div class="notice"><strong>Important:</strong> Coins and wallet values on this page are for demonstration only and have no cash value. Ads are not integrated. Never promise real-money rewards until an ad network has approved the exact rewarded-ad setup and you have funds to pay users. Do not incentivize clicks on ordinary ads.</div>
+  <footer>© <span id="year"></span> Lucky Gaming · Free starter demo</footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const KEY='luckyGamingDemo_v1';
+let state={coins:0,played:0,wallet:0,lastBonus:''};
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function render(){document.getElementById('coins').textContent=state.coins+' 🪙';document.getElementById('played').textContent=state.played;document.getElementById('wallet').textContent='PKR '+state.wallet}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2600)}
+function playGame(reward,name){state.coins+=reward;state.played++;save();toast(name+' played! +'+reward+' demo coins')}
+function dailyBonus(){const today=new Date().toISOString().slice(0,10);if(state.lastBonus===today){toast('Daily bonus already claimed today!');return}state.coins+=25;state.lastBonus=today;save();toast('Daily bonus: +25 demo coins 🎁')}
+function spin(){const reward=[5,10,15,25,40][Math.floor(Math.random()*5)];state.coins+=reward;state.played++;save();toast('Demo spin: +'+reward+' coins 🍀')}
+function requestWithdraw(){const amount=Number(document.getElementById('withdrawAmount').value);if(!amount||amount<1){toast('Enter a valid amount');return}toast('Demo only: withdrawal is not connected');}
+function copyReferral(){const input=document.getElementById('refCode');input.select();try{document.execCommand('copy');toast('Demo referral code copied')}catch(e){toast('Referral code: '+input.value)}}
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
